@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Users can access only their own profile document
+    match /users/{userId} {
+      allow read, create, update, delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Notifications are visible only to the intended user.
+    match /notifications/{notificationId} {
+      allow read, update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow create: if signedIn();
+    }
+
+    // Skills collection protection
+    match /skills/{skillId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Requests collection protection
+    match /requests/{requestId} {
+      allow create: if signedIn() && request.resource.data.senderId == request.auth.uid;
+      allow read: if signedIn() && (
+        resource.data.senderId == request.auth.uid ||
+        resource.data.receiverId == request.auth.uid
+      );
+
+      // Only receiver can accept/reject; both sides can delete their own request thread.
+      allow update: if signedIn() && resource.data.receiverId == request.auth.uid;
+      allow delete: if signedIn() && (
+        resource.data.senderId == request.auth.uid ||
+        resource.data.receiverId == request.auth.uid
+      );
+    }
+
+    // Messaging for accepted requests only
+    match /messages/{messageId} {
+      function requestDoc() {
+        return get(/databases/$(database)/documents/requests/$(resource.data.requestId));
+      }
+
+      function requestDocFromWrite() {
+        return get(/databases/$(database)/documents/requests/$(request.resource.data.requestId));
+      }
+
+      allow read: if signedIn()
+        && request.auth.uid in resource.data.participants
+        && requestDoc().data.status == "accepted"
+        && requestDoc().data.senderId in resource.data.participants
+        && requestDoc().data.receiverId in resource.data.participants;
+
+      allow create: if signedIn()
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.senderId == request.auth.uid
+        && requestDocFromWrite().data.status == "accepted"
+        && requestDocFromWrite().data.senderId in request.resource.data.participants
+        && requestDocFromWrite().data.receiverId in request.resource.data.participants;
+
+      allow update, delete: if false;
+    }
+  }
+}

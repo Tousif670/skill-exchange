@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | SkillChange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+  <div id="dashboardLoading" class="dashboard-loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="dashboard.html">SkillChange</a>
+      <div class="header-actions">
+        <button class="btn btn-ghost nav-btn profile-quick-btn" type="button" data-section="profileSection" aria-label="Open profile section">
+          <span id="profileQuickIcon" class="profile-quick-icon" aria-hidden="true">P</span>
+          <span>Profile</span>
+        </button>
+        <button id="notificationBtn" class="btn btn-ghost notification-btn" type="button">
+          Notifications
+          <span id="notificationCount" class="notification-badge hidden"></span>
+        </button>
+        <button id="logoutBtn" class="btn btn-danger" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="dashboardMain" class="container dashboard-layout hidden">
+    <section class="welcome-panel card">
+      <p class="kicker">Full Name</p>
+      <h1 id="userFullName">Loading...</h1>
+      <p id="userEmailText" class="muted-text"></p>
+      <p>Manage your skills and connect with learners.</p>
+    </section>
+
+    <nav class="panel-nav card">
+      <button class="btn btn-ghost nav-btn is-active" type="button" data-section="addSkillSection">Add Skill</button>
+      <button class="btn btn-ghost nav-btn" type="button" data-section="viewSkillsSection">View Skills</button>
+      <button class="btn btn-ghost nav-btn" type="button" data-section="requestsSection">Requests</button>
+    </nav>
+
+    <p id="dashboardMessage" class="status-msg" aria-live="polite"></p>
+
+    <section id="addSkillSection" class="card dash-section">
+      <h2>Add a Skill</h2>
+      <form id="addSkillForm" class="form-grid form-inline">
+        <input id="skillName" type="text" placeholder="Example: Photoshop, JavaScript, Cooking" required />
+        <select id="skillType" required>
+          <option value="have">I Have This Skill</option>
+          <option value="want">I Want To Learn This</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Save Skill</button>
+      </form>
+    </section>
+
+    <section id="viewSkillsSection" class="card dash-section hidden">
+      <h2>Your Skills</h2>
+      <div id="mySkillsList" class="card-grid"></div>
+
+      <h2>Search Skills</h2>
+      <form id="searchSkillsForm" class="form-grid form-inline">
+        <input id="searchSkillInput" type="text" placeholder="Search skill name" required />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <div id="searchResults" class="card-grid"></div>
+    </section>
+
+    <section id="requestsSection" class="card dash-section hidden">
+      <h2>Incoming Requests</h2>
+      <div id="incomingRequests" class="card-grid"></div>
+
+      <h2>Sent Requests</h2>
+      <div id="outgoingRequests" class="card-grid"></div>
+    </section>
+
+    <section id="notificationsSection" class="card dash-section hidden">
+      <h2>Notifications</h2>
+      <div id="notificationsList" class="notifications-list"></div>
+    </section>
+
+    <section id="profileSection" class="card dash-section hidden">
+      <h2>My Profile</h2>
+      <p id="profileMessage" class="status-msg" aria-live="polite"></p>
+
+      <div id="profileSummary" class="profile-summary card-soft"></div>
+
+      <form id="profileForm" class="form-grid profile-form">
+        <label for="profileFullName">Full Name</label>
+        <input id="profileFullName" name="fullName" type="text" required />
+
+        <label for="profileEmail">Email</label>
+        <input id="profileEmail" name="email" type="email" readonly />
+
+        <label for="profilePhone">Phone</label>
+        <input id="profilePhone" name="phone" type="text" placeholder="Optional" />
+
+        <label for="profileLocation">Location</label>
+        <input id="profileLocation" name="location" type="text" placeholder="Optional" />
+
+        <label for="profileBio">About</label>
+        <input id="profileBio" name="bio" type="text" placeholder="Tell others about you" />
+
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+      </form>
+
+      <h3>Skills Added To Profile</h3>
+      <div id="profileSkillsList" class="card-grid"></div>
+
+      <h3>Requests Made For Skills</h3>
+      <div id="profileRequestsList" class="card-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

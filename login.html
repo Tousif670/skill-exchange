@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SkillChange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="login" class="auth-page">
+  <main class="container auth-layout">
+    <section class="auth-card">
+      <h1>Welcome back</h1>
+      <p>Login to continue your skill exchange journey.</p>
+
+      <form id="loginForm" class="form-grid">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" name="email" type="email" placeholder="Email please" required />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Enter password" minlength="6" required />
+
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <p id="authMessage" class="status-msg" aria-live="polite"></p>
+      <p class="switch-link">New here? <a href="register.html">Create account</a></p>
+      <a class="link-back" href="index.html">Back to home</a>
+    </section>
+  </main>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>
